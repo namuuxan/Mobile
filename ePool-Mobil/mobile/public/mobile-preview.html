@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ePool · Mobile Preview</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.preview{max-width:600px;min-height:100dvh;padding:14px 12px 20px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.toolbar h1{font-size:clamp(17px,4vw,22px);letter-spacing:-.02em}
+.toolbar select{width:auto;min-height:40px;font-size:13px}
+.device{--device-width:390px;width:min(100%,calc(var(--device-width) + 16px));margin:auto;padding:8px;border-radius:32px;background:#0c110e;box-shadow:0 0 0 1px #516355,0 12px 36px #0007}
+.device iframe{display:block;width:100%;height:clamp(420px,calc(100dvh - 92px),844px);border:0;border-radius:24px;background:#111916}
+.device[data-size="compact"]{--device-width:360px}
+.device[data-size="large"]{--device-width:430px}
+</style>
+<script type="module" src="/mobile-preview.js"></script>
+</head>
+<body>
+<main class="preview">
+  <div class="toolbar">
+    <h1>ePool · Mobile Preview</h1>
+    <select id="size" aria-label="Утасны дэлгэцийн өргөн">
+      <option value="compact">360 px</option>
+      <option value="regular" selected>390 px</option>
+      <option value="large">430 px</option>
+    </select>
+  </div>
+  <div class="device" data-size="regular">
+    <iframe src="/#home" title="ePool гар утасны интерактив preview"></iframe>
+  </div>
+</main>
+</body>
+</html>
